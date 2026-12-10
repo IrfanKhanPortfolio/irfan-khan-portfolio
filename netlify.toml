@@ -1,0 +1,26 @@
+# Netlify configuration for the Glass Portfolio (Next.js App Router, SSR).
+# Netlify detects Next.js automatically and installs its OpenNext adapter at build time,
+# so no plugin entry is needed here (pinning the adapter is not recommended by Netlify).
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 needs Node 20.9 or newer.
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--no-audit --no-fund"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are public-by-design values
+  # (they are compiled into the browser bundle; Row Level Security protects the data).
+  # Netlify's secret scanner would otherwise stop the build because those values appear in the output.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY"
+
+# Basic security headers for every response.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

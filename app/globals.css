@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-bg: #080b12;
+  --c-primary: #075bff;
+  --c-accent: #168bff;
+  --c-text: #ffffff;
+  --c-muted: #9aa4b8;
+  --f-display: "Anton";
+  --f-body: "Inter";
+  --f-script: "Mrs Saint Delafield";
+  --glass-bg: rgba(22, 139, 255, 0.08);
+  --glass-blur: 18px;
+  --glass-border: rgba(22, 139, 255, 0.22);
+  --glass-radius: 22px;
+  --container: 1180px;
+  --gap: 28px;
+  --pad-y: 96px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--c-bg);
+}
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--f-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection {
+  background: var(--c-primary);
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--f-display), Impact, sans-serif;
+  letter-spacing: var(--track, -0.01em);
+}
+.font-script {
+  font-family: var(--f-script), cursive;
+}
+
+/* ---------- Glass ---------- */
+.glass {
+  position: relative;
+  background: linear-gradient(135deg, var(--glass-bg-strong, var(--glass-bg)), var(--glass-bg));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow), var(--glass-glow), var(--glass-highlight);
+}
+.glass-hover {
+  transition: transform calc(0.35s * var(--speed, 1)) cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+}
+.hover-on .glass-hover:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--c-accent) 70%, transparent);
+  box-shadow: var(--glass-shadow), 0 0 40px color-mix(in srgb, var(--c-accent) 35%, transparent), var(--glass-highlight);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--c-primary), var(--c-accent));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--btn-radius, 999px);
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border-color: var(--glass-border);
+}
+.hover-glow .btn:not(:disabled):hover {
+  box-shadow: 0 0 32px color-mix(in srgb, var(--c-accent) 60%, transparent);
+}
+.hover-lift .btn:not(:disabled):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.hover-fill .btn:not(:disabled):hover {
+  background: #fff;
+  color: var(--c-bg);
+}
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Textured hero background ---------- */
+.texture-bg {
+  background:
+    radial-gradient(60% 45% at 18% 20%, color-mix(in srgb, var(--c-primary) 75%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 85% 55%, color-mix(in srgb, var(--c-primary) 55%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 30% 100%, color-mix(in srgb, var(--c-primary) 45%, transparent), transparent 70%),
+    var(--c-bg);
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--texture, 0.4);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.checker {
+  background-image: conic-gradient(rgba(255, 255, 255, 0.85) 25%, rgba(8, 11, 18, 0.35) 0 50%, rgba(255, 255, 255, 0.85) 0 75%, rgba(8, 11, 18, 0.35) 0);
+  background-size: 44px 44px;
+}
+
+/* torn paper strip */
+.torn {
+  background: #ececec;
+  clip-path: polygon(0 12%, 3% 6%, 8% 14%, 14% 5%, 22% 12%, 30% 4%, 38% 11%, 47% 5%, 55% 13%, 63% 4%, 72% 12%, 80% 5%, 88% 13%, 95% 6%, 100% 12%, 100% 90%, 96% 96%, 90% 88%, 82% 97%, 74% 89%, 66% 96%, 57% 88%, 48% 97%, 40% 89%, 31% 96%, 22% 88%, 14% 97%, 6% 89%, 0 95%);
+}
+
+/* hidden scrollbars for the carousel filter row */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.field {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  color: var(--c-text);
+  font-size: 0.95rem;
+}
+.field::placeholder {
+  color: var(--c-muted);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
