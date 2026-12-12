@@ -125,7 +125,7 @@ Future updates: push to GitHub → Netlify rebuilds automatically. **Content and
 
 ## Dashboard modules
 
-1 Overview (status, counts, contact inbox) · 2 Hero · 2b Phone mockup (upload/replace/remove your own screenshot, zoom, position, fit, angle, tilt) · 3 About · 4 Profile & images · 5 Resume / floppy disk · 6 Projects · 7 Categories · 8 Experience · 9 Skills & software · 10 Services · 11 Contact info · 12 Social media · Headings & footer · 13 Typography · 14 Colour & theme · 15 Glassmorphism · 16 Layout & spacing (incl. per‑section backgrounds/gradients/padding) · 17 Animation · 18 SEO · 19 Visibility & section order · 20 Backup & restore.
+1 Overview (status, counts, contact inbox) · 2 Hero · 2b Phone mockup (upload/replace/remove your own screenshot, zoom, position, fit, angle, tilt) · 3 About · 4 Profile & images (hero background + profile portrait: upload, replace, remove, position, zoom, fit, overlay; phone settings) · 5 Resume / floppy disk · 6 Projects · 7 Categories · 8 Experience · 9 Skills & software · 10 Services · 11 Contact info · 12 Social media · Headings & footer · 13 Typography · 14 Colour & theme · 15 Glassmorphism · 16 Layout & spacing (incl. per‑section backgrounds/gradients/padding) · 17 Animation · 18 SEO · 19 Visibility & section order · 20 Backup & restore.
 
 Top bar: **Live preview · Discard · Reset · Save draft · Publish · View site · Sign out**.
 

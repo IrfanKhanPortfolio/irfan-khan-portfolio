@@ -45,6 +45,9 @@ export interface SiteConfig {
     imageRotate: number;
     imageGrayscale: boolean;
     bgImage: string;
+    bgOverlay: number; // % dark overlay for readability
+    bgX: number; bgY: number; bgZoom: number; // desktop/tablet focal point (%) and zoom (%)
+    bgMobileX: number; bgMobileY: number; bgMobileZoom: number; // phones
     titleSize: number;
     height: number;
     showChecker: boolean;
@@ -81,6 +84,11 @@ export interface SiteConfig {
     hobbies: string;
     philosophy: string;
     photo: string;
+    photoFit: "cover" | "contain";
+    photoRatio: "4/5" | "1/1" | "3/4";
+    photoZoom: number; // %
+    photoX: number; // focal point %
+    photoY: number;
     sticker: string;
     labels: { location: string; languages: string; nickname: string; hobbies: string; years: string; philosophy: string };
   };

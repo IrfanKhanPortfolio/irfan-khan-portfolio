@@ -77,7 +77,7 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 }
 
 /* ------------------------------------------------------------------ image upload input */
-export function ImageInput({ value, onChange, folder = "images", accept = "image/*", label }: { value: string; onChange: (url: string) => void; folder?: string; accept?: string; label?: string }) {
+export function ImageInput({ value, onChange, folder = "images", accept = "image/*", label, preset }: { value: string; onChange: (url: string) => void; folder?: string; accept?: string; label?: string; preset?: string }) {
   const { toast } = useAdmin();
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -124,6 +124,11 @@ export function ImageInput({ value, onChange, folder = "images", accept = "image
             Remove
           </button>
         )}
+        {preset && value !== preset && (
+          <button type="button" className={btnGhost} onClick={() => onChange(preset)}>
+            Use original supplied photo
+          </button>
+        )}
       </div>
     </div>
   );
@@ -135,6 +140,14 @@ export function FieldRenderer({ fields }: { fields: FieldDef[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {fields.map((f) => {
+        if (f.type === "heading") {
+          return (
+            <div key={"h" + f.label} className="mt-3 border-t border-white/10 pt-4 md:col-span-2">
+              <h3 className="font-semibold text-white">{f.label}</h3>
+              {f.help && <p className="mt-1 text-xs text-white/50">{f.help}</p>}
+            </div>
+          );
+        }
         const v = getPath(config, f.path);
         const wide = f.type === "textarea" || f.type === "image";
         const wrap = (node: ReactNode) => (
@@ -169,7 +182,7 @@ export function FieldRenderer({ fields }: { fields: FieldDef[] }) {
           case "image":
             return wrap(
               <Label label={f.label} help={f.help}>
-                <ImageInput value={String(v ?? "")} onChange={(u) => setPath(f.path, u)} folder="site" label={f.label} />
+                <ImageInput value={String(v ?? "")} onChange={(u) => setPath(f.path, u)} folder="site" label={f.label} preset={f.preset} />
               </Label>
             );
           case "select":

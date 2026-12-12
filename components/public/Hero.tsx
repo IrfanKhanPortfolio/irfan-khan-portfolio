@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Phone from "./Phone";
-import { RichText, useConfig } from "./ctx";
+import { portraitStyle, RichText, useConfig } from "./ctx";
 
 export default function Hero() {
   const c = useConfig();
@@ -18,8 +18,16 @@ export default function Hero() {
     <div className="grain texture-bg relative flex w-full flex-col overflow-hidden" style={{ minHeight: h.height ? `${h.height}vh` : undefined }}>
       {h.bgImage && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={h.bgImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-luminosity" />
+        <img
+          src={h.bgImage}
+          alt=""
+          fetchPriority="high"
+          className="hero-bg"
+          style={{ "--bgx": `${h.bgX}%`, "--bgy": `${h.bgY}%`, "--bgz": h.bgZoom / 100, "--bgxm": `${h.bgMobileX}%`, "--bgym": `${h.bgMobileY}%`, "--bgzm": h.bgMobileZoom / 100 } as React.CSSProperties}
+        />
       )}
+      {/* readability overlay (strength set in admin) */}
+      <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(180deg, rgba(8,11,18,${(h.bgOverlay / 100) * 0.9}) 0%, rgba(8,11,18,${(h.bgOverlay / 100) * 0.7}) 45%, rgba(8,11,18,${Math.min(1, (h.bgOverlay / 100) * 1.1)}) 100%)` }} />
       <div className="absolute inset-0" style={{ background: `radial-gradient(70% 55% at 50% 45%, transparent, rgba(8,11,18,${0.15 + (100 - c.theme.glowHero) / 200}))` }} />
       {h.showChecker && <div className="checker absolute -right-6 -top-6 hidden h-40 w-40 rotate-12 opacity-70 [mask-image:radial-gradient(circle_at_100%_0,#000,transparent_72%)] sm:block md:h-56 md:w-56" aria-hidden />}
 
@@ -58,13 +66,15 @@ export default function Hero() {
 
         {/* profile + about, then the 3D phone */}
         <div className={`grid flex-1 items-center gap-8 py-4 sm:gap-10 ${c.phone.enabled ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]" : ""}`}>
-          <motion.div {...fade(0.4, 24)} className="glass flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:gap-7 sm:p-7">
+          <motion.div {...fade(0.4, 24)} className="glass flex flex-col gap-5 !bg-[rgba(8,11,18,0.58)] p-5 sm:flex-row sm:items-center sm:gap-7 sm:p-7">
             <div className="mx-auto w-36 shrink-0 sm:mx-0 sm:w-44">
               {a.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={a.photo} alt={a.name} className="aspect-[4/5] w-full rounded-[calc(var(--glass-radius)-6px)] object-cover ring-1 ring-white/20" />
+                <div className="w-full overflow-hidden rounded-[calc(var(--glass-radius)-6px)] bg-white/5 ring-1 ring-white/20" style={{ aspectRatio: a.photoRatio }}>
+                  <img src={a.photo} alt={a.name} className="h-full w-full" style={portraitStyle(a)} />
+                </div>
               ) : (
-                <div className="flex aspect-[4/5] w-full items-center justify-center rounded-[calc(var(--glass-radius)-6px)] bg-gradient-to-br from-[var(--c-primary)]/30 to-transparent p-2 text-center text-[0.65rem] text-[var(--c-muted)]">Upload photo in Admin → Profile &amp; images</div>
+                <div style={{ aspectRatio: a.photoRatio }} className="flex w-full items-center justify-center rounded-[calc(var(--glass-radius)-6px)] bg-gradient-to-br from-[var(--c-primary)]/30 to-transparent p-2 text-center text-[0.65rem] text-[var(--c-muted)]">Upload photo in Admin → Profile &amp; images</div>
               )}
             </div>
             <div className="min-w-0 text-center sm:text-left">

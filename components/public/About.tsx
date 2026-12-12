@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Resume } from "@/lib/types";
 import Floppy from "./Floppy";
 import ResumeModal from "./ResumeModal";
-import { Reveal, RichText, useConfig } from "./ctx";
+import { portraitStyle, Reveal, RichText, useConfig } from "./ctx";
 
 export default function About({ resume }: { resume: Resume | null }) {
   const c = useConfig();
@@ -40,9 +40,11 @@ export default function About({ resume }: { resume: Resume | null }) {
             <div className="glass overflow-hidden !rounded-[var(--glass-radius)] p-2">
               {a.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={a.photo} alt={a.name} loading="lazy" className="aspect-[4/5] w-full rounded-[calc(var(--glass-radius)-8px)] object-cover" />
+                <div className="w-full overflow-hidden rounded-[calc(var(--glass-radius)-8px)] bg-white/5" style={{ aspectRatio: a.photoRatio }}>
+                  <img src={a.photo} alt={a.name} loading="lazy" className="h-full w-full" style={portraitStyle(a)} />
+                </div>
               ) : (
-                <div className="flex aspect-[4/5] w-full items-center justify-center rounded-[calc(var(--glass-radius)-8px)] bg-gradient-to-br from-[var(--c-primary)]/30 to-transparent text-center text-sm text-[var(--c-muted)]">
+                <div style={{ aspectRatio: a.photoRatio }} className="flex w-full items-center justify-center rounded-[calc(var(--glass-radius)-8px)] bg-gradient-to-br from-[var(--c-primary)]/30 to-transparent text-center text-sm text-[var(--c-muted)]">
                   Upload your photo in
                   <br />
                   Admin → Profile Images

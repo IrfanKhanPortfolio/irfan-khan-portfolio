@@ -167,3 +167,22 @@ select:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* hero background photo: separate focal point + zoom for phones and larger screens */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--bgxm) var(--bgym);
+  transform: scale(var(--bgzm));
+  transform-origin: var(--bgxm) var(--bgym);
+}
+@media (min-width: 768px) {
+  .hero-bg {
+    object-position: var(--bgx) var(--bgy);
+    transform: scale(var(--bgz));
+    transform-origin: var(--bgx) var(--bgy);
+  }
+}

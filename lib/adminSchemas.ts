@@ -2,7 +2,9 @@ import { BODY_FONTS, DISPLAY_FONTS, SCRIPT_FONTS } from "./theme";
 
 export type Opt = { value: string; label: string };
 export type FieldDef =
-  | { type: "text" | "textarea" | "color" | "image" | "toggle"; path: string; label: string; help?: string; placeholder?: string }
+  | { type: "heading"; path: string; label: string; help?: string }
+  | { type: "image"; path: string; label: string; help?: string; preset?: string }
+  | { type: "text" | "textarea" | "color" | "toggle"; path: string; label: string; help?: string; placeholder?: string }
   | { type: "number" | "range"; path: string; label: string; min: number; max: number; step?: number; unit?: string; help?: string }
   | { type: "select"; path: string; label: string; options: Opt[]; help?: string };
 
@@ -22,7 +24,7 @@ export const HERO_FIELDS: FieldDef[] = [
   { type: "range", path: "hero.imageRotate", label: "Photo rotation", min: -45, max: 45, unit: "°" },
   { type: "range", path: "hero.titleSize", label: "Headline size", min: 6, max: 30, unit: "vw" },
   { type: "range", path: "hero.height", label: "Minimum hero height (0 = compact, fits content)", min: 0, max: 140, unit: "vh" },
-  { type: "image", path: "hero.bgImage", label: "Background texture image (optional)" },
+  { type: "image", path: "hero.bgImage", label: "Hero background image", preset: "/defaults/hero-background.jpg", help: "More controls (position, zoom, overlay, phone settings) are in Profile & images." },
   { type: "toggle", path: "hero.showChecker", label: "Show checkerboard corner" },
 ];
 
@@ -67,11 +69,29 @@ export const ABOUT_FIELDS: FieldDef[] = [
   { type: "text", path: "about.labels.philosophy", label: "Label: philosophy" },
 ];
 
+export const HERO_BG_PRESET = "/defaults/hero-background.jpg";
+export const PORTRAIT_PRESET = "/defaults/profile-portrait.png";
+
 export const IMAGE_FIELDS: FieldDef[] = [
-  { type: "image", path: "about.photo", label: "Profile photograph (About section)" },
+  { type: "heading", path: "", label: "Hero background image (landscape)", help: "Shown behind the whole hero. Upload to add, Replace to swap, Remove to clear. Changes appear in the live preview; the public site updates only after Publish." },
+  { type: "image", path: "hero.bgImage", label: "Hero background", preset: HERO_BG_PRESET, help: "Landscape photo, up to 50 MB. 'Use original supplied photo' restores the bundled original." },
+  { type: "range", path: "hero.bgOverlay", label: "Readability overlay (darkness)", min: 0, max: 90, unit: "%", help: "Raise it if text is hard to read over the photo." },
+  { type: "range", path: "hero.bgX", label: "Desktop & tablet — focus horizontal", min: 0, max: 100, unit: "%" },
+  { type: "range", path: "hero.bgY", label: "Desktop & tablet — focus vertical", min: 0, max: 100, unit: "%" },
+  { type: "range", path: "hero.bgZoom", label: "Desktop & tablet — zoom", min: 100, max: 250, unit: "%" },
+  { type: "range", path: "hero.bgMobileX", label: "Phone — focus horizontal", min: 0, max: 100, unit: "%" },
+  { type: "range", path: "hero.bgMobileY", label: "Phone — focus vertical", min: 0, max: 100, unit: "%" },
+  { type: "range", path: "hero.bgMobileZoom", label: "Phone — zoom", min: 100, max: 250, unit: "%" },
+  { type: "heading", path: "", label: "Profile portrait (About me + hero card)", help: "Your front-facing photo. Zoom and move it until your face is centred in the frame." },
+  { type: "image", path: "about.photo", label: "Profile portrait", preset: PORTRAIT_PRESET, help: "Use original supplied photo restores the bundled original." },
+  { type: "select", path: "about.photoFit", label: "Fit", options: [{ value: "cover", label: "Fill frame (crop edges)" }, { value: "contain", label: "Show whole photo (no crop)" }] },
+  { type: "select", path: "about.photoRatio", label: "Frame shape", options: [{ value: "4/5", label: "Portrait 4:5" }, { value: "3/4", label: "Portrait 3:4" }, { value: "1/1", label: "Square" }] },
+  { type: "range", path: "about.photoZoom", label: "Portrait zoom", min: 100, max: 300, unit: "%" },
+  { type: "range", path: "about.photoX", label: "Portrait position — horizontal", min: 0, max: 100, unit: "%" },
+  { type: "range", path: "about.photoY", label: "Portrait position — vertical", min: 0, max: 100, unit: "%" },
+  { type: "heading", path: "", label: "Other images" },
   { type: "image", path: "hero.image", label: "Hero floating cut-out photo" },
   { type: "image", path: "phone.image", label: "Smartphone screen screenshot" },
-  { type: "image", path: "hero.bgImage", label: "Hero background texture" },
   { type: "image", path: "floppy.coverImage", label: "Floppy disk cover image (replaces the drawn disk)" },
   { type: "image", path: "seo.ogImage", label: "Social share image (Open Graph)" },
 ];

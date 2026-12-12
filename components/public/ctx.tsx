@@ -47,3 +47,9 @@ export function SectionTitle({ children, eyebrow }: { children: ReactNode; eyebr
     </div>
   );
 }
+
+/** Shared styling for the profile portrait (fit, zoom, focal point) used in About and the hero card. */
+export function portraitStyle(a: SiteConfig["about"]): React.CSSProperties {
+  const pos = `${a.photoX}% ${a.photoY}%`;
+  return { objectFit: a.photoFit, objectPosition: pos, transform: a.photoZoom > 100 ? `scale(${a.photoZoom / 100})` : undefined, transformOrigin: pos };
+}
